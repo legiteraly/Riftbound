@@ -13,5 +13,5 @@ const cls2 = function (title) {
   c = c.filter(d => sig ? d.v == 'SIG' : d.v != 'SIG'); if (c.length != 1) return null; return [c[0].k, gm[1]];
 };
 const st = JSON.parse(localStorage.getItem('eb')); const M = JSON.parse(localStorage.getItem('m')); const got = new Set(M.map(m => m[5])); let add = 0;
-for (const [id, v] of Object.entries(st)) { if (got.has(id)) continue; if (/\blot\b|bundle|chinese|japanese|korean|\bcn\b|\bjp\b|french|german|psa ?(10|9) ?x ?\d/i.test(v[3])) continue; const r = cls2(v[3]); if (r) { M.push([r[0], r[1], v[1], v[0], v[2], id]); add++; } }
+for (const [id, v] of Object.entries(st)) { if (got.has(id)) continue; if (/\blot\b|bundle|chinese|japanese|korean|\bcn\b|\bchn\b|\bjp\b|french|german|psa ?(10|9) ?x ?\d/i.test(v[3])) continue; const r = cls2(v[3]); if (r) { M.push([r[0], r[1], v[1], v[0], v[2], id]); add++; } }
 localStorage.setItem('m', JSON.stringify(M)); add + ' added, total ' + M.length

@@ -1,31 +1,31 @@
-220~Pouty Poro~ON~31~261~295
-221~Lonely Poro~ON~49~354~412
-222~Plundering Poro~ON~39~330~378
-223~Veteran Poro~ON~47~248~300
-224~Mystic Poro~ON~29~303~338
-225~Daring Poro~ON~32~286~321
-226~Jhin - Virtuoso~ON~9~87~96
-226*~Jhin - Virtuoso~SIG~27~205~239
-227~Rengar - Pridestalker~ON~7~107~114
-227*~Rengar - Pridestalker~SIG~36~183~224
-228~Pyke - Bloodharbor Ripper~ON~9~146~157
-228*~Pyke - Bloodharbor Ripper~SIG~25~245~273
-229~Vi - Piltover Enforcer~ON~8~152~163
-229*~Vi - Piltover Enforcer~SIG~54~274~332
-230~Lillia - Bashful Bloom~ON~15~105~123
-230*~Lillia - Bashful Bloom~SIG~27~201~234
-231~Master Yi - Wuju Master~ON~10~94~105
-231*~Master Yi - Wuju Master~SIG~31~222~260
-232~Vex - Gloomist~ON~21~130~153
-232*~Vex - Gloomist~SIG~34~257~296
-233~Ivern - Green Father~ON~6~93~99
-233*~Ivern - Green Father~SIG~17~186~209
-234~Diana - Scorn of the Moon~ON~37~352~390
-234*~Diana - Scorn of the Moon~SIG~38~395~437
-235~LeBlanc - Deceiver~ON~39~166~207
-235*~LeBlanc - Deceiver~SIG~75~293~375
-236~Kha'Zix - Voidreaver~ON~13~60~73
-236*~Kha'Zix - Voidreaver~SIG~25~190~220
-237~Poppy - Keeper of the Hammer~ON~8~80~88
-237*~Poppy - Keeper of the Hammer~SIG~19~247~268
-238~Baron Nashor~UR~67~707~790
+220~Pouty Poro~ON~40~289~332
+221~Lonely Poro~ON~52~402~463
+222~Plundering Poro~ON~42~363~414
+223~Veteran Poro~ON~51~274~331
+224~Mystic Poro~ON~37~340~385
+225~Daring Poro~ON~33~313~350
+226~Jhin - Virtuoso~ON~10~95~105
+226*~Jhin - Virtuoso~SIG~28~212~247
+227~Rengar - Pridestalker~ON~7~123~130
+227*~Rengar - Pridestalker~SIG~37~189~231
+228~Pyke - Bloodharbor Ripper~ON~11~158~171
+228*~Pyke - Bloodharbor Ripper~SIG~25~253~281
+229~Vi - Piltover Enforcer~ON~9~163~175
+229*~Vi - Piltover Enforcer~SIG~55~281~340
+230~Lillia - Bashful Bloom~ON~19~120~142
+230*~Lillia - Bashful Bloom~SIG~29~206~242
+231~Master Yi - Wuju Master~ON~11~104~116
+231*~Master Yi - Wuju Master~SIG~34~233~274
+232~Vex - Gloomist~ON~21~137~160
+232*~Vex - Gloomist~SIG~36~265~306
+233~Ivern - Green Father~ON~7~100~107
+233*~Ivern - Green Father~SIG~17~197~220
+234~Diana - Scorn of the Moon~ON~38~403~442
+234*~Diana - Scorn of the Moon~SIG~40~407~451
+235~LeBlanc - Deceiver~ON~42~177~221
+235*~LeBlanc - Deceiver~SIG~80~300~387
+236~Kha'Zix - Voidreaver~ON~16~71~87
+236*~Kha'Zix - Voidreaver~SIG~26~196~228
+237~Poppy - Keeper of the Hammer~ON~8~92~100
+237*~Poppy - Keeper of the Hammer~SIG~19~251~272
+238~Baron Nashor~UR~69~721~806

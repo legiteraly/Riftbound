@@ -1,7 +1,7 @@
 /* Turn matched sales into the compact raw/ebay*.txt format and show them on the page in two chunks for get_page_text.
    Set RUN (today) and FROM (today - 90 days) first. After reading chunk 1, run:
    document.getElementById('o').textContent = REST   and read again. */
-const RUN = '2026-11-15', FROM = '2026-08-17', CUT30 = '2026-10-16';
+const RUN = '2026-11-26', FROM = '2026-08-28', CUT30 = '2026-10-27';
 const M = JSON.parse(localStorage.getItem('m')); const g = {};
 for (const m of M) {
   if (m[3] < FROM) continue;
