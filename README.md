@@ -4,7 +4,9 @@ A static website that shows the expected value (EV) of buying a raw Riftbound ca
 Users can search any tracked card or browse the top 50 by EV. Data refreshes every Thursday.
 
 **Cards tracked:** overnumbered, signature, SP and ultimate cards from Origins, Spiritforged, Unleashed and Vendetta
-(143 cards). Radiance is excluded for now (too new for reliable sold data).
+(143 cards), plus 7 promos listed in `scripts/promos.json`: the five T1 2025 Worlds Champion Signature Edition cards
+(T1S 001–005, not the serial-numbered signed copies or the T1A Player Bundle), the Simplified Chinese Lunar Revel
+Irelia (SFD 195a) and the Korean MSI 2026 Yasuo (OGN 076b). Radiance is excluded for now (too new for reliable sold data).
 
 ## How EV is calculated
 
@@ -16,7 +18,7 @@ For each card, with the user's own settings (defaults in brackets):
 | PSA 10 value | Median eBay sold price for PSA 10, last 30 days if there are 3+ sales, otherwise last 90 days |
 | PSA 9 value | Same for PSA 9, but never less than raw: a 9 can be cracked and sold raw |
 | PSA 8 or lower | Raw price (crack and sell raw) |
-| Raw price | TCGplayer market price |
+| Raw price | TCGplayer market price. For the Irelia and Yasuo promos (not on TCGplayer): median eBay ungraded sold price, last 30 days if 3+ sales, else 90 days |
 | Grading fee | User setting [$40/card] |
 | Shipping to PSA | User setting [$1/card] |
 | Selling fee | User setting [eBay 11%; in person 10–20%] |
@@ -42,8 +44,9 @@ site/                 the website (deployed to GitHub Pages)
   index.html styles.css app.js ev.js
   data/cards.json     current snapshot (rebuilt weekly)
   data/history.json   weekly PSA pop + raw price history (appended weekly; feeds the graphs)
-raw/                  this week's collected data (pop_*.txt, tcg.txt, ebay*.txt)
+raw/                  this week's collected data (pop_*.txt, tcg.txt, ebay*.txt, rawsales.txt)
 scripts/build_data.py builds site/data from raw/
+scripts/promos.json   the promo cards: PSA set, TCGplayer key, eBay title rules
 scripts/build_preview.py  bundles the site into one HTML file for previewing
 scripts/browser/      snippets used in the browser during the weekly collection
 RUNBOOK.md            the weekly Thursday update, step by step

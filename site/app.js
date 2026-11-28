@@ -104,7 +104,7 @@
     const f = S.filt;
     $app.innerHTML = `
       <h1>Which Riftbound cards are worth grading?</h1>
-      <p class="lede">Expected profit from buying a raw card and grading it at PSA, after the grading fee, shipping, selling fees and a value drop over PSA's turnaround. Covers overnumbered, signature, SP and ultimate cards from Origins, Spiritforged, Unleashed and Vendetta.</p>
+      <p class="lede">Expected profit from buying a raw card and grading it at PSA, after the grading fee, shipping, selling fees and a value drop over PSA's turnaround. Covers overnumbered, signature, SP and ultimate cards from Origins, Spiritforged, Unleashed and Vendetta, plus the T1 Worlds Signature Edition cards, the Chinese Lunar Revel Irelia and the Korean MSI Yasuo promo.</p>
       <div class="panel search"><label for="q" class="note" style="display:block;margin-bottom:6px;font-weight:600">Look up a card</label>
         <input id="q" type="search" placeholder="Card name or number, e.g. “Ahri” or “227”" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
         <ul class="suggest" id="sugg" role="listbox" hidden></ul></div>
@@ -153,7 +153,7 @@
     const COLS = [
       ['rank', '#', 'num', (x) => x.rank],
       ['name', 'Card', '', (x) => x.c.name.toLowerCase()],
-      ['raw', 'Raw (TCGplayer)', 'num', (x) => x.r.raw],
+      ['raw', 'Raw price', 'num', (x) => x.r.raw],
       ['v10', 'PSA 10 value', 'num', (x) => x.r.v10.value],
       ['p10', 'Chance of 10', 'num', (x) => x.r.p10],
       ['ev', 'EV / card', 'num', (x) => x.r.ev],
@@ -170,7 +170,7 @@
       ${top.map(({ c, r, rank }) => `<tr class="row" data-id="${c.id}" tabindex="0">
         <td class="num">${rank}</td>
         <td><div class="cname">${esc(c.name)}</div><div class="csub">${esc(c.set)} · ${esc(c.variant)} · #${esc(c.number)}</div></td>
-        <td class="num">${usd(r.raw, 2)}</td><td class="num">${usd(r.v10.value)}</td><td class="num">${pct(r.p10)}</td>
+        <td class="num" title="${rawSrc(c)}">${usd(r.raw, 2)}${c.raw.source === 'ebay' ? '<span class="note"> eBay</span>' : ''}</td><td class="num">${usd(r.v10.value)}</td><td class="num">${pct(r.p10)}</td>
         <td class="num ${evCls(r.ev)}">${signUsd(r.ev)}</td><td class="num ${evCls(r.ev)}">${pct(r.roi)}</td><td>${evidenceBadge(c, r)}</td></tr>`).join('')}
       </tbody></table>`;
     document.querySelectorAll('button.sort').forEach((b) => b.addEventListener('click', () => {
@@ -209,6 +209,9 @@
     q.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 150));
   }
 
+  // Where the raw price comes from: TCGplayer market, or (promos with no TCGplayer listing) eBay ungraded sold median.
+  const rawSrc = (c) => c.raw.source === 'ebay' ? 'eBay raw sold' : 'TCGplayer';
+
   // Card art is loaded straight from TCGplayer's image server (not copied into this repo).
   function cardImage(c) {
     const pid = c.links.tcgplayer && (c.links.tcgplayer.match(/product\/(\d+)/) || [])[1];
@@ -221,7 +224,7 @@
   let soldRange = 30;
   function renderCard(c) {
     if (buyState.id !== c.id) { buyState.id = c.id; buyState.on = false; buyState.value = null; }
-    const r = evalCardPage(c);
+    const r = evalCardPage(c); S.cur = c;
     const hist = S.hist[c.id] || [];
     const cut30 = E.daysBefore(S.data.updated, 30);
     const thinBox = r.v10.n90 === 0
@@ -242,7 +245,7 @@
           <div class="hero"><div class="big ${evCls(r.ev)}">${signUsd(r.ev)}</div><div class="lbl">Expected profit per card graded${r.roi != null ? ` · ROI ${pct(r.roi)}` : ''}</div></div>
           ${thinBox}
           <div class="tiles tiles-2">
-            <div class="tile"><div class="k">Raw price (TCGplayer market)</div><div class="v">${usd(r.raw, 2)}</div><div class="s">Lowest listing ${usd(c.raw.low, 2)}</div></div>
+            <div class="tile"><div class="k">Raw price (${c.raw.source === 'ebay' ? 'eBay ungraded sold median' : 'TCGplayer market'})</div><div class="v">${usd(r.raw, 2)}</div><div class="s">${c.raw.source === 'ebay' ? `${c.raw.basis || 'no'} median${c.raw.n ? `, ${plural(c.raw.n, 'sale')}` : ''} · not on TCGplayer` : `Lowest listing ${usd(c.raw.low, 2)}`}</div></div>
             <div class="tile"><div class="k">PSA 10 value</div><div class="v">${usd(r.v10.value)}</div><div class="s">${r.v10.basis}${r.v10.n ? `, ${plural(r.v10.n, 'sale')}` : ''}</div></div>
             <div class="tile"><div class="k">PSA population</div><div class="v">${c.pop.total.toLocaleString()}</div><div class="s">${c.pop.psa10.toLocaleString()} × 10 · ${c.pop.psa9.toLocaleString()} × 9</div></div>
             <div class="tile"><div class="k">PSA 9 value</div><div class="v">${usd(r.v9.value)}</div><div class="s">${r.v9.basis}${r.v9.n ? `, ${plural(r.v9.n, 'sale')}` : ''}</div></div>
@@ -258,8 +261,8 @@
         <div class="seg" role="group" aria-label="Range"><button data-r="30" aria-pressed="${soldRange === 30}">Last 30 days</button><button data-r="90" aria-pressed="${soldRange === 90}">All 90 days</button></div></div>
         <div id="soldlist"></div></div>
       <div class="panel sources"><h2>Sources</h2><ul>
-        <li><a href="${esc(c.links.psa)}" target="_blank" rel="noopener">PSA Population Report — ${esc(c.set)}</a> (row #${esc(c.number.split('/')[0])})</li>
-        ${c.links.tcgplayer ? `<li><a href="${esc(c.links.tcgplayer)}" target="_blank" rel="noopener">TCGplayer — ${esc(c.name)} (${esc(c.variant)})</a></li>` : '<li>TCGplayer — no listing found</li>'}
+        <li><a href="${esc(c.links.psa)}" target="_blank" rel="noopener">PSA Population Report — ${esc(c.links.psaName || c.set)}</a> (row #${esc(c.links.psaRow || c.number.split('/')[0])})</li>
+        ${c.links.tcgplayer ? `<li><a href="${esc(c.links.tcgplayer)}" target="_blank" rel="noopener">TCGplayer — ${esc(c.name)} (${esc(c.variant)})</a></li>` : c.links.ebayRaw ? `<li><a href="${esc(c.links.ebayRaw)}" target="_blank" rel="noopener">eBay sold listings, ungraded</a> — raw price (not listed on TCGplayer)${c.raw.excluded ? `; ${c.raw.excluded} outlier${c.raw.excluded > 1 ? 's' : ''} dropped` : ''}</li>` : '<li>TCGplayer — no listing found</li>'}
         <li><a href="${esc(c.links.ebaySold)}" target="_blank" rel="noopener">eBay sold listings search</a> — every sale used above is linked in the list${c.excluded ? `; ${c.excluded} sale${c.excluded > 1 ? 's' : ''} more than 2.5× away from the median were dropped as likely mismatches` : ''}</li>
         <li class="note">Collected ${fmtDate(S.data.updated)}. Sales older than 30 days are listed by date and price only.</li>
       </ul></div>`;
@@ -287,7 +290,7 @@
     box.placeholder = buyState.on ? 'Enter $' : '';
     const missing = buyState.on && buyState.value == null;
     box.classList.toggle('need', missing); hint.classList.toggle('need', missing);
-    hint.textContent = !buyState.on ? 'Your cost / card — TCGplayer price shown' : missing ? 'Enter what you paid or will pay' : 'Your cost / card';
+    hint.textContent = !buyState.on ? `Your cost / card — ${rawSrc(c)} price shown` : missing ? 'Enter what you paid or will pay' : 'Your cost / card';
     on.addEventListener('change', () => { buyState.on = on.checked; buyState.value = null; renderCard(c); if (buyState.on) { const b = document.getElementById('o-buy'); if (b) b.focus(); } });
     const set = () => { const v = parseFloat(box.value); buyState.value = isNaN(v) || v < 0 ? null : v; renderCard(c); };
     box.addEventListener('change', set);
@@ -297,12 +300,12 @@
   function breakdownHTML(r) {
     if (r.needFee) return '<p class="need-msg">Enter your selling fee in <b>Your costs &amp; assumptions</b> to see EV.</p>';
     if (r.needBuy) return '<p class="need-msg">Enter your custom cost in <b>Your costs &amp; assumptions</b> to see EV.</p>';
-    if (!r.outcomes) return `<p class="note">Not enough data to calculate. ${r.raw == null ? 'No TCGplayer raw price.' : 'No PSA 10 sales in 90 days.'}</p>`;
+    if (!r.outcomes) return `<p class="note">Not enough data to calculate. ${r.raw == null ? 'No raw price.' : 'No PSA 10 sales in 90 days.'}</p>`;
     const o = S.opts;
     return `<table class="brk"><thead><tr><th>Outcome</th><th class="num">Chance</th><th class="num">Sells for</th><th class="num">You keep*</th></tr></thead><tbody>
       ${r.outcomes.map((x) => `<tr><td>${x.label}${x.note ? ` <span class="note">(${x.note})</span>` : ''}</td><td class="num">${pct(x.prob, 1)}</td><td class="num">${usd(x.sale)}</td><td class="num">${usd(x.net)}</td></tr>`).join('')}
       <tr class="total"><td>Expected sale proceeds</td><td></td><td></td><td class="num">${usd(r.expected)}</td></tr>
-      <tr><td>${r.customBuy ? 'Buy card (your cost)' : 'Buy raw card (TCGplayer)'}</td><td></td><td></td><td class="num">−${usd(r.buy, r.customBuy ? 2 : 0)}</td></tr>
+      <tr><td>${r.customBuy ? 'Buy card (your cost)' : `Buy raw card (${S.cur ? rawSrc(S.cur) : 'TCGplayer'})`}</td><td></td><td></td><td class="num">−${usd(r.buy, r.customBuy ? 2 : 0)}</td></tr>
       <tr><td>PSA fee + shipping</td><td></td><td></td><td class="num">−${usd(o.gradingFee + o.shipping, 2)}</td></tr>
       <tr class="total"><td>Expected profit</td><td></td><td></td><td class="num ${evCls(r.ev)}">${signUsd(r.ev)}</td></tr></tbody></table>
       <p class="note">*After a ${o.valueDrop}% value drop over PSA's turnaround and a ${o.sellFee}% selling fee. Grade chances come from this card's PSA population, blended with the set average when few copies have been graded.</p>`;
@@ -341,7 +344,7 @@
     const sales = c.sales;
     const raws = hist.filter((h) => h.raw != null);
     if (!sales.length && !raws.length) { host.innerHTML = '<p class="empty-chart">No sold data yet.</p>'; return; }
-    host.innerHTML = `<div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>PSA 10 sale</span><span><i class="sw" style="background:var(--series-2)"></i>PSA 9 sale</span><span><i class="sw line" style="background:var(--series-3)"></i>Raw (TCGplayer, weekly)</span></div>`;
+    host.innerHTML = `<div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>PSA 10 sale</span><span><i class="sw" style="background:var(--series-2)"></i>PSA 9 sale</span><span><i class="sw line" style="background:var(--series-3)"></i>Raw (${rawSrc(c)}, weekly)</span></div>`;
     const end = tday(S.data.updated), start = end - 90;
     const yMax = niceMax(Math.max(...sales.map((s) => s.p), ...raws.map((h) => h.raw), 1) * 1.05);
     const f = frame(host, { yMax, x0: start, x1: end, fmtY: money });
@@ -360,7 +363,7 @@
     }
     const marks = [];
     sales.forEach((s) => { const x = f.X(tday(s.d)), y = f.Y(s.p); el('circle', { cx: x, cy: y, r: 4, fill: s.g === 10 ? 'var(--series-1)' : 'var(--series-2)', stroke: 'var(--surface-1)', 'stroke-width': 1.5, opacity: 0.9 }, f.svg); marks.push({ x, y, html: `<b>PSA ${s.g}</b> · ${usd(s.p)}<br>${fmtDate(s.d)}` }); });
-    raws.forEach((h) => marks.push({ x: f.X(tday(h.d)), y: f.Y(h.raw), html: `<b>Raw (TCGplayer)</b> · ${usd(h.raw, 2)}<br>${fmtDate(h.d)}` }));
+    raws.forEach((h) => marks.push({ x: f.X(tday(h.d)), y: f.Y(h.raw), html: `<b>Raw (${rawSrc(c)})</b> · ${usd(h.raw, 2)}<br>${fmtDate(h.d)}` }));
     const hit = el('rect', { x: f.m.l, y: f.m.t, width: f.W - f.m.l - f.m.r, height: f.H - f.m.t - f.m.b, fill: 'transparent' }, f.svg);
     const ring = el('circle', { r: 7, fill: 'none', stroke: 'var(--text-primary)', 'stroke-width': 1.5, display: 'none' }, f.svg);
     hit.addEventListener('mousemove', (e) => {

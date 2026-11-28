@@ -4,6 +4,8 @@ Inputs (raw/):
   pop_<set>.txt   PSA pop rows: number~name~variant~psa9~psa10~total
   tcg.txt         TCGplayer: setLetter number market lowest productId
   ebay*.txt       matched eBay PSA sold comps: KEY:<g><MMDD>-<price>[x][-itemId] ...
+  pop_promo.txt   PSA pop for the promo cards in scripts/promos.json: KEY~psa9~psa10~total
+  rawsales.txt    eBay ungraded sold comps for promos with no TCGplayer listing: KEY:<MMDD>-<price>[x][-itemId] ...
 Run: python3 scripts/build_data.py --date 2026-11-15
 """
 import argparse, json, os, re, statistics
@@ -46,6 +48,36 @@ def parse_ebay(run_date):
     return sales
 
 
+def parse_rawsales(run_date):
+    out = {}
+    fp = os.path.join(RAW, 'rawsales.txt')
+    if not os.path.exists(fp):
+        return out
+    for line in open(fp):
+        key, _, rest = line.strip().partition(':')
+        for tok in rest.split():
+            m = re.match(r'(\d\d)(\d\d)-(\d+)(x?)(?:-(\d+))?$', tok)
+            if not m:
+                continue
+            mm, dd, price, bo, item = m.groups()
+            yr = run_date.year if (int(mm), int(dd)) <= (run_date.month, run_date.day) else run_date.year - 1
+            d = date(yr, int(mm), int(dd))
+            if d >= run_date - timedelta(days=90):
+                out.setdefault(key, []).append(dict(d=d.isoformat(), p=int(price), bo=bool(bo), id=item))
+    return out
+
+
+def raw_from_sales(lst, run_date):
+    """Raw price from eBay ungraded sales: median of the last 30 days if 3+ sales, else 90 days (outliers dropped)."""
+    keep, drop = clean(lst)
+    cut = (run_date - timedelta(days=30)).isoformat()
+    recent = [s['p'] for s in keep if s['d'] >= cut]
+    use = recent if len(recent) >= 3 else [s['p'] for s in keep]
+    if not use:
+        return None, 0, '', len(drop)
+    return float(statistics.median(use)), len(use), ('30-day' if use is recent else '90-day'), len(drop)
+
+
 def clean(lst):
     """Drop obvious mismatches: prices far from the card/grade median (wrong variant, lots, typos)."""
     if len(lst) < 4:
@@ -65,7 +97,9 @@ def main():
     tcg = {}
     for line in open(os.path.join(RAW, 'tcg.txt')):
         L, num, mp, low, pid = line.split()
-        tcg[(L, num.replace('S', '*') if not num.startswith('SP') else num)] = (float(mp), float(low), pid)
+        if mp == 'NA':
+            continue  # no TCGplayer market price yet
+        tcg[(L, num.replace('S', '*') if not num.startswith(('SP', 'T1')) else num)] = (float(mp), None if low == 'NA' else float(low), pid)
 
     sales = parse_ebay(run)
     cards = []
@@ -96,6 +130,46 @@ def main():
                     ebaySold='https://www.ebay.com/sch/i.html?_nkw=' + q.replace(' ', '+') + '&LH_Sold=1&LH_Complete=1&_sop=13',
                 ),
             ))
+
+    # Promo cards (scripts/promos.json): pop from pop_promo.txt, raw from TCGplayer or eBay ungraded sales.
+    cfg = json.load(open(os.path.join(ROOT, 'scripts', 'promos.json')))
+    ppop = {}
+    pp = os.path.join(RAW, 'pop_promo.txt')
+    if os.path.exists(pp):
+        for line in open(pp):
+            if line.strip():
+                k, p9, p10, tot = line.strip().split('~')
+                ppop[k] = (int(p9), int(p10), int(tot))
+    rsales = parse_rawsales(run)
+    for pc in cfg['cards']:
+        key = pc['key']
+        if key not in ppop:
+            print(f'WARNING: no PSA pop for {key} in pop_promo.txt; skipped')
+            continue
+        p9, p10, tot = ppop[key]
+        pid = None
+        if pc.get('tcg'):
+            mp, low, pid = tcg.get(tuple(pc['tcg']), (None, None, None))
+            rawd = dict(market=mp, low=low, source='tcgplayer')
+        else:
+            mp, n, basis, ndrop = raw_from_sales(rsales.get(key, []), run)
+            rawd = dict(market=mp, low=None, source='ebay', n=n, basis=basis, excluded=ndrop)
+        ss = sorted(sales.get(key, []), key=lambda x: x['d'], reverse=True)
+        g10, d10 = clean([x for x in ss if x['g'] == 10])
+        g9, d9 = clean([x for x in ss if x['g'] == 9])
+        q = pc['psaSearch']
+        cards.append(dict(
+            id=key, set=pc['set'], setCode=pc['setCode'], number=pc['number'], name=pc['name'], variant=pc['variant'],
+            raw=rawd, pop=dict(psa10=p10, psa9=p9, total=tot),
+            sales=sorted(g10 + g9, key=lambda x: x['d'], reverse=True), excluded=len(d10) + len(d9),
+            links=dict(
+                tcgplayer=f'https://www.tcgplayer.com/product/{pid}' if pid else None,
+                psa=cfg['psaSets'][pc['psaSet']]['url'],
+                psaName=cfg['psaSets'][pc['psaSet']]['name'], psaRow=pc['psaRow'],
+                ebaySold='https://www.ebay.com/sch/i.html?_nkw=' + q.replace(' ', '+') + '&LH_Sold=1&LH_Complete=1&_sop=13',
+                ebayRaw=('https://www.ebay.com/sch/i.html?_nkw=' + pc['rawSearch'].replace(' ', '+') + '&LH_Sold=1&LH_Complete=1&_sop=13') if pc.get('rawSearch') else None,
+            ),
+        ))
 
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(updated=run.isoformat(), windowDays=90, cards=cards),
