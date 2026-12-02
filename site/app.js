@@ -222,6 +222,7 @@
 
   // ---------- card page ----------
   let soldRange = 30;
+  let showPsa9 = true; // "Show PSA 9 sales" checkbox under the eBay sold listings; kept while moving between cards
   function renderCard(c) {
     if (buyState.id !== c.id) { buyState.id = c.id; buyState.on = false; buyState.value = null; }
     const r = evalCardPage(c); S.cur = c;
@@ -259,6 +260,7 @@
       </div>
       <div class="panel"><div class="controls" style="justify-content:space-between"><h2 style="margin:0">eBay sold PSA 9 &amp; 10 listings</h2>
         <div class="seg" role="group" aria-label="Range"><button data-r="30" aria-pressed="${soldRange === 30}">Last 30 days</button><button data-r="90" aria-pressed="${soldRange === 90}">All 90 days</button></div></div>
+        <div class="controls"><label class="chk"><input type="checkbox" id="f-psa9" ${showPsa9 ? 'checked' : ''}> Show PSA 9 sales</label></div>
         <div id="soldlist"></div></div>
       <div class="panel sources"><h2>Sources</h2><ul>
         <li><a href="${esc(c.links.psa)}" target="_blank" rel="noopener">PSA Population Report — ${esc(c.links.psaName || c.set)}</a> (row #${esc(c.links.psaRow || c.number.split('/')[0])})</li>
@@ -271,14 +273,15 @@
     priceChart(document.getElementById('ch-price'), c, hist);
     popChart(document.getElementById('ch-pop'), hist);
     const drawSold = () => {
-      const list = c.sales.filter((s) => soldRange === 90 || s.d >= cut30);
+      const list = c.sales.filter((s) => (soldRange === 90 || s.d >= cut30) && (showPsa9 || s.g !== 9));
       document.getElementById('soldlist').innerHTML = list.length ? `<div class="tbl-wrap"><table class="sold"><thead><tr><th>Date</th><th>Grade</th><th class="num" style="text-align:right">Price</th><th>Listing</th></tr></thead><tbody>
         ${list.map((s) => `<tr><td>${fmtDate(s.d)}</td><td>PSA ${s.g}</td><td class="num">${usd(s.p)}${s.bo ? ' <span class="note" title="Best offer accepted; final price may be lower">(best offer)</span>' : ''}</td>
           <td>${s.id ? `<a href="https://www.ebay.com/itm/${s.id}" target="_blank" rel="noopener">View on eBay</a>` : '<span class="note">older than 30 days</span>'}</td></tr>`).join('')}</tbody></table></div>`
-        : `<p class="note">No PSA 9 or 10 sales in this range. <a href="${esc(c.links.ebaySold)}" target="_blank" rel="noopener">Search eBay sold listings</a>.</p>`;
+        : `<p class="note">No ${showPsa9 ? 'PSA 9 or 10' : 'PSA 10'} sales in this range. <a href="${esc(c.links.ebaySold)}" target="_blank" rel="noopener">Search eBay sold listings</a>.</p>`;
       document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.r === soldRange));
     };
     document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { soldRange = +b.dataset.r; drawSold(); }));
+    document.getElementById('f-psa9').addEventListener('change', (e) => { showPsa9 = e.target.checked; drawSold(); });
     drawSold();
   }
 
