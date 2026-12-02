@@ -111,9 +111,11 @@ a.badge { text-decoration: none; }
 
 /* card page */
 .back { display: inline-block; margin-top: 18px; font-size: 14px; text-decoration: none; }
-.card-top { display: flex; align-items: center; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
-.card-top .back { margin-top: 0; white-space: nowrap; }
-.card-search { flex: 1 1 320px; max-width: 560px; margin-left: auto; }
+/* Back link on the left, search centred on the page (equal side columns), stacked on narrow screens. */
+.card-top { display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; align-items: center; gap: 16px; margin-top: 18px; }
+.card-top .back { margin-top: 0; white-space: nowrap; justify-self: start; }
+.card-search { grid-column: 2; width: 100%; }
+@media (max-width: 760px) { .card-top { grid-template-columns: 1fr; gap: 10px; } .card-search { grid-column: 1; } }
 .card-search input { font-size: 15px; padding: 10px 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; }
