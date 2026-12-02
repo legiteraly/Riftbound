@@ -232,7 +232,12 @@
       ? `<div class="thin-box"><b>No PSA 10 sales found</b> in the last 90 days, so EV can't be calculated. <a href="${esc(c.links.ebaySold)}" target="_blank" rel="noopener">Check eBay sold listings yourself →</a></div>`
       : r.thin ? `<div class="thin-box"><b>Evidence: Thin.</b> Only ${r.v10.n90} PSA 10 sale${r.v10.n90 > 1 ? 's' : ''} in 90 days, so the PSA 10 value may not hold. <a href="${esc(c.links.ebaySold)}" target="_blank" rel="noopener">Review the sold listings on eBay →</a></div>` : '';
     $app.innerHTML = `
-      <a href="#" class="back">← All cards</a>
+      <div class="card-top">
+        <a href="#" class="back">← All cards</a>
+        <div class="search card-search"><label for="q" class="sr-only">Search for another card</label>
+          <input id="q" type="search" placeholder="Search another card, e.g. “Ahri” or “227”" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg">
+          <ul class="suggest" id="sugg" role="listbox" hidden></ul></div>
+      </div>
       <div class="card-layout">
         <aside class="card-side">
           ${cardImage(c)}
@@ -270,6 +275,7 @@
       </ul></div>`;
     bindAssumptions(() => renderCard(c));
     bindBuy(c);
+    bindSearch();
     priceChart(document.getElementById('ch-price'), c, hist);
     popChart(document.getElementById('ch-pop'), hist);
     const drawSold = () => {
