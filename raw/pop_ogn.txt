@@ -1,24 +1,24 @@
-299~Kai'Sa - Daughter of the Void~ON~170~1113~1301
-299*~Kai'Sa - Daughter of the Void~SIG~84~515~616
-300~Volibear - Relentless Storm~ON~54~350~406
-300*~Volibear - Relentless Storm~SIG~39~363~408
-301~Jinx - Loose Cannon~ON~75~742~825
-301*~Jinx - Loose Cannon~SIG~43~434~487
-302~Darius - Hand of Noxus~ON~55~433~491
-302*~Darius - Hand of Noxus~SIG~64~349~427
-303~Ahri - Nine-Tailed Fox~ON~172~1405~1594
-303*~Ahri - Nine-Tailed Fox~SIG~62~551~627
-304~Lee Sin - Blind Monk~ON~96~781~889
-304*~Lee Sin - Blind Monk~SIG~86~443~534
-305~Yasuo - Unforgiven~ON~87~558~659
-305*~Yasuo - Unforgiven~SIG~54~389~451
-306~Leona - Radiant Dawn~ON~37~399~441
-306*~Leona - Radiant Dawn~SIG~46~339~389
-307~Teemo - Swift Scout~ON~98~785~900
-307*~Teemo - Swift Scout~SIG~99~433~541
-308~Viktor - Herald of the Arcane~ON~53~456~514
-308*~Viktor - Herald of the Arcane~SIG~37~353~393
-309~Miss Fortune - Bounty Hunter~ON~78~680~768
-309*~Miss Fortune - Bounty Hunter~SIG~69~444~524
-310~Sett - The Boss~ON~49~410~466
-310*~Sett - The Boss~SIG~49~338~391
+299~Kai'Sa - Daughter of the Void~ON~176~1156~1351
+299*~Kai'Sa - Daughter of the Void~SIG~85~519~621
+300~Volibear - Relentless Storm~ON~54~365~421
+300*~Volibear - Relentless Storm~SIG~40~367~413
+301~Jinx - Loose Cannon~ON~76~762~846
+301*~Jinx - Loose Cannon~SIG~44~436~490
+302~Darius - Hand of Noxus~ON~56~443~503
+302*~Darius - Hand of Noxus~SIG~65~353~432
+303~Ahri - Nine-Tailed Fox~ON~177~1443~1637
+303*~Ahri - Nine-Tailed Fox~SIG~63~555~632
+304~Lee Sin - Blind Monk~ON~100~810~922
+304*~Lee Sin - Blind Monk~SIG~86~449~540
+305~Yasuo - Unforgiven~ON~92~573~679
+305*~Yasuo - Unforgiven~SIG~56~392~457
+306~Leona - Radiant Dawn~ON~37~412~454
+306*~Leona - Radiant Dawn~SIG~46~345~395
+307~Teemo - Swift Scout~ON~103~807~927
+307*~Teemo - Swift Scout~SIG~101~439~549
+308~Viktor - Herald of the Arcane~ON~54~471~530
+308*~Viktor - Herald of the Arcane~SIG~37~359~399
+309~Miss Fortune - Bounty Hunter~ON~82~694~786
+309*~Miss Fortune - Bounty Hunter~SIG~71~447~530
+310~Sett - The Boss~ON~51~420~478
+310*~Sett - The Boss~SIG~49~347~401

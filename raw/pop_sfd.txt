@@ -1,42 +1,42 @@
-222~Seal of Rage~ON~7~33~40
-223~Vayne - Hunter~ON~96~661~774
-223*~Vayne - Hunter~SIG~60~593~660
-224~Aphelios - Exalted~ON~47~342~391
-224*~Aphelios - Exalted~SIG~72~431~511
-225~Irelia - Fervent~ON~82~617~707
-225*~Irelia - Fervent~SIG~75~551~637
-226~Seal of Focus~ON~1~21~23
-227~Ahri - Inquisitive~ON~128~1363~1504
-227*~Ahri - Inquisitive~SIG~52~678~746
-228~Bard - Mercurial~ON~12~255~271
-228*~Bard - Mercurial~SIG~31~405~444
+222~Seal of Rage~ON~7~34~41
+223~Vayne - Hunter~ON~99~684~800
+223*~Vayne - Hunter~SIG~61~599~667
+224~Aphelios - Exalted~ON~48~354~405
+224*~Aphelios - Exalted~SIG~73~436~517
+225~Irelia - Fervent~ON~87~637~732
+225*~Irelia - Fervent~SIG~76~553~640
+226~Seal of Focus~ON~1~23~25
+227~Ahri - Inquisitive~ON~133~1398~1545
+227*~Ahri - Inquisitive~SIG~52~681~748
+228~Bard - Mercurial~ON~13~260~277
+228*~Bard - Mercurial~SIG~31~410~449
 229~Seal of Insight~ON~3~36~39
-230~Teemo - Strategist~ON~53~548~610
-230*~Teemo - Strategist~SIG~41~494~548
+230~Teemo - Strategist~ON~56~571~636
+230*~Teemo - Strategist~SIG~42~500~555
 231~Seal of Strength~ON~6~32~40
-232~Sett - Brawler~ON~21~282~306
-232*~Sett - Brawler~SIG~54~357~420
-233~Yone - Blademaster~ON~27~365~395
-233*~Yone - Blademaster~SIG~46~433~490
-234~Seal of Discord~ON~3~41~45
-235~Yasuo - Windrider~ON~32~281~314
-235*~Yasuo - Windrider~SIG~70~410~491
-236~Darius - Executioner~ON~33~234~269
-236*~Darius - Executioner~SIG~58~334~412
-237~Karma - Channeler~ON~26~267~297
-237*~Karma - Channeler~SIG~27~367~399
-238~Seal of Unity~ON~1~25~26
-239~Soraka - Wanderer~ON~41~487~535
-239*~Soraka - Wanderer~SIG~54~488~547
-240~Rumble - Mechanized Menace~ON~31~136~170
-241~Lucian - Purifier~ON~18~172~192
-242~Draven - Glorious Executioner~ON~28~220~251
-243~Rek'Sai - Void Burrower~ON~13~160~174
-244~Ornn - Fire Below the Mountain~ON~20~158~179
-245~Jax - Grandmaster at Arms~ON~24~163~188
-246~Irelia - Blade Dancer~ON~46~334~386
-247~Azir - Emperor of the Sands~ON~18~188~207
-248~Ezreal - Prodigal Explorer~ON~24~258~283
-249~Renata Glasc - Chem-Baroness~ON~20~140~162
-250~Sivir - Battle Mistress~ON~23~152~176
-251~Fiora - Grand Duelist~ON~22~237~263
+232~Sett - Brawler~ON~22~290~315
+232*~Sett - Brawler~SIG~54~359~423
+233~Yone - Blademaster~ON~29~377~409
+233*~Yone - Blademaster~SIG~46~441~498
+234~Seal of Discord~ON~3~43~47
+235~Yasuo - Windrider~ON~32~285~318
+235*~Yasuo - Windrider~SIG~71~412~494
+236~Darius - Executioner~ON~35~238~275
+236*~Darius - Executioner~SIG~59~343~422
+237~Karma - Channeler~ON~26~276~307
+237*~Karma - Channeler~SIG~28~375~408
+238~Seal of Unity~ON~1~27~28
+239~Soraka - Wanderer~ON~44~503~554
+239*~Soraka - Wanderer~SIG~55~494~554
+240~Rumble - Mechanized Menace~ON~32~142~178
+241~Lucian - Purifier~ON~19~174~195
+242~Draven - Glorious Executioner~ON~29~222~255
+243~Rek'Sai - Void Burrower~ON~13~168~182
+244~Ornn - Fire Below the Mountain~ON~20~162~183
+245~Jax - Grandmaster at Arms~ON~27~169~197
+246~Irelia - Blade Dancer~ON~49~341~396
+247~Azir - Emperor of the Sands~ON~18~192~211
+248~Ezreal - Prodigal Explorer~ON~24~263~288
+249~Renata Glasc - Chem-Baroness~ON~21~146~169
+250~Sivir - Battle Mistress~ON~24~158~183
+251~Fiora - Grand Duelist~ON~23~244~272
