@@ -44,7 +44,7 @@
 
   function route() {
     const m = location.hash.match(/^#card-([A-Za-z0-9-]+)$/);
-    if (m && byId(m[1])) renderCard(byId(m[1])); else renderHome();
+    if (m && byId(m[1])) { showPsa9 = false; renderCard(byId(m[1])); } else renderHome();
     window.scrollTo(0, 0);
   }
 
@@ -224,7 +224,7 @@
 
   // ---------- card page ----------
   let soldRange = 30;
-  let showPsa9 = true; // "Show PSA 9 sales" checkbox under the eBay sold listings; kept while moving between cards
+  let showPsa9 = false; // "Show PSA 9 sales" checkbox under the eBay sold listings; unticked each time a card page is opened
   function renderCard(c) {
     if (buyState.id !== c.id) { buyState.id = c.id; buyState.on = false; buyState.value = null; }
     const r = evalCardPage(c); S.cur = c;
