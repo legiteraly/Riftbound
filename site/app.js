@@ -212,8 +212,10 @@
   // Where the raw price comes from: TCGplayer market, or (promos with no TCGplayer listing) eBay ungraded sold median.
   const rawSrc = (c) => c.raw.source === 'ebay' ? 'eBay raw sold' : 'TCGplayer';
 
-  // Card art is loaded straight from TCGplayer's image server (not copied into this repo).
+  // Card art is loaded straight from TCGplayer's image server (not copied into this repo),
+  // except promos with their own art in site/img/ ("image" in scripts/promos.json).
   function cardImage(c) {
+    if (c.image) return `<div class="card-img"><img src="${esc(c.image)}" alt="${esc(c.name)} card art"></div>`;
     const pid = c.links.tcgplayer && (c.links.tcgplayer.match(/product\/(\d+)/) || [])[1];
     if (!pid) return '<div class="card-img none">No image</div>';
     const src = `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_in_1000x1000.jpg`;

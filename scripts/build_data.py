@@ -162,6 +162,7 @@ def main():
             id=key, set=pc['set'], setCode=pc['setCode'], number=pc['number'], name=pc['name'], variant=pc['variant'],
             raw=rawd, pop=dict(psa10=p10, psa9=p9, total=tot),
             sales=sorted(g10 + g9, key=lambda x: x['d'], reverse=True), excluded=len(d10) + len(d9),
+            image=pc.get('image'),
             links=dict(
                 tcgplayer=f'https://www.tcgplayer.com/product/{pid}' if pid else None,
                 psa=cfg['psaSets'][pc['psaSet']]['url'],
