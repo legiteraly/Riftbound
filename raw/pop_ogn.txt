@@ -1,24 +1,24 @@
-299~Kai'Sa - Daughter of the Void~ON~176~1156~1351
-299*~Kai'Sa - Daughter of the Void~SIG~85~519~621
-300~Volibear - Relentless Storm~ON~54~365~421
-300*~Volibear - Relentless Storm~SIG~40~367~413
-301~Jinx - Loose Cannon~ON~76~762~846
-301*~Jinx - Loose Cannon~SIG~44~436~490
-302~Darius - Hand of Noxus~ON~56~443~503
-302*~Darius - Hand of Noxus~SIG~65~353~432
-303~Ahri - Nine-Tailed Fox~ON~177~1443~1637
-303*~Ahri - Nine-Tailed Fox~SIG~63~555~632
-304~Lee Sin - Blind Monk~ON~100~810~922
-304*~Lee Sin - Blind Monk~SIG~86~449~540
-305~Yasuo - Unforgiven~ON~92~573~679
-305*~Yasuo - Unforgiven~SIG~56~392~457
-306~Leona - Radiant Dawn~ON~37~412~454
-306*~Leona - Radiant Dawn~SIG~46~345~395
-307~Teemo - Swift Scout~ON~103~807~927
-307*~Teemo - Swift Scout~SIG~101~439~549
-308~Viktor - Herald of the Arcane~ON~54~471~530
-308*~Viktor - Herald of the Arcane~SIG~37~359~399
-309~Miss Fortune - Bounty Hunter~ON~82~694~786
-309*~Miss Fortune - Bounty Hunter~SIG~71~447~530
-310~Sett - The Boss~ON~51~420~478
-310*~Sett - The Boss~SIG~49~347~401
+299~Kai'Sa - Daughter of the Void~ON~186~1206~1414
+299*~Kai'Sa - Daughter of the Void~SIG~88~524~629
+300~Volibear - Relentless Storm~ON~54~393~449
+300*~Volibear - Relentless Storm~SIG~40~381~427
+301~Jinx - Loose Cannon~ON~86~794~889
+301*~Jinx - Loose Cannon~SIG~45~446~501
+302~Darius - Hand of Noxus~ON~57~454~515
+302*~Darius - Hand of Noxus~SIG~66~361~442
+303~Ahri - Nine-Tailed Fox~ON~183~1497~1698
+303*~Ahri - Nine-Tailed Fox~SIG~66~563~643
+304~Lee Sin - Blind Monk~ON~106~846~965
+304*~Lee Sin - Blind Monk~SIG~86~460~551
+305~Yasuo - Unforgiven~ON~96~597~707
+305*~Yasuo - Unforgiven~SIG~58~402~470
+306~Leona - Radiant Dawn~ON~37~429~471
+306*~Leona - Radiant Dawn~SIG~47~356~408
+307~Teemo - Swift Scout~ON~105~840~963
+307*~Teemo - Swift Scout~SIG~104~453~566
+308~Viktor - Herald of the Arcane~ON~54~490~549
+308*~Viktor - Herald of the Arcane~SIG~37~369~409
+309~Miss Fortune - Bounty Hunter~ON~95~738~843
+309*~Miss Fortune - Bounty Hunter~SIG~71~455~538
+310~Sett - The Boss~ON~52~436~495
+310*~Sett - The Boss~SIG~52~357~414

@@ -1,46 +1,46 @@
-167~Vi - Destructive~ON~20~64~85
-168~Jinx - Demolitionist~ON~16~90~107
-169~Zed - From the Shadows~ON~7~51~59
-170~Shen - Scourge of Shadows~ON~10~39~49
-171~Riven - Shattered~ON~10~64~75
-172~Draven - Showboat~ON~10~48~58
-173~Swain - Visionary~ON~11~51~63
-174~Irelia - Fervent~ON~17~84~101
-175~Jayce - Man of Progress~ON~14~50~64
-176~Viktor - Innovator~ON~9~62~73
-177~Renekton - Brute~ON~5~60~65
-178~Nasus - Guardian of Knowledge~ON~10~49~59
-179~Rengar - Trophy Hunter~ON~7~59~66
-180~Kha'Zix - Evolving Hunter~ON~12~40~52
-181~Gangplank - Naval~ON~9~84~93
-182~Illaoi - Prophet of the Great Kraken~ON~7~61~69
-183~Diana - No Longer Human~ON~7~92~100
-184~Leona - Determined~ON~3~80~84
-185~Kayle - Justified~ON~18~105~123
-186~Morgana - Vindictive~ON~12~87~100
-187~Ambessa - Respected and Feared~ON~7~35~42
-188~Mel - Defiant Soul~ON~4~46~50
-189~Akali - Rogue Assassin~ON~56~279~338
-189*~Akali - Rogue Assassin~SIG~114~479~607
-190~Renekton - Butcher of the Sands~ON~3~32~36
-190*~Renekton - Butcher of the Sands~SIG~33~192~228
-191~Zed - Master of Shadows~ON~21~130~155
-191*~Zed - Master of Shadows~SIG~65~437~511
-192~Nasus - Curator of the Sands~ON~10~65~75
-192*~Nasus - Curator of the Sands~SIG~35~198~235
-193~Shen - Eye of Twilight~ON~4~47~51
-193*~Shen - Eye of Twilight~SIG~38~208~250
-194~Jayce - Defender of Tomorrow~ON~34~65~101
-194*~Jayce - Defender of Tomorrow~SIG~57~296~355
-195~Mel - Soul's Reflection~ON~12~99~111
-195*~Mel - Soul's Reflection~SIG~53~276~332
-196~Ambessa - Matriarch of War~ON~6~60~66
-196*~Ambessa - Matriarch of War~SIG~37~176~214
-197~Kennen - Heart of the Tempest~ON~13~124~137
-197*~Kennen - Heart of the Tempest~SIG~64~276~344
-SP1~Kai'Sa - Survivor~SP~53~587~653
-SP2~Sona - Harmonious~SP~28~338~369
-SP3~Ahri - Inquisitive~SP~78~1235~1318
-SP4~Sett - Brawler~SP~30~208~238
-SP5~Ezreal - Prodigy~SP~26~206~234
-SP6~Lux - Crownguard~SP~45~547~595
+167~Vi - Destructive~ON~25~71~97
+168~Jinx - Demolitionist~ON~16~96~113
+169~Zed - From the Shadows~ON~8~57~66
+170~Shen - Scourge of Shadows~ON~12~43~55
+171~Riven - Shattered~ON~10~68~79
+172~Draven - Showboat~ON~11~56~67
+173~Swain - Visionary~ON~12~59~72
+174~Irelia - Fervent~ON~18~96~114
+175~Jayce - Man of Progress~ON~17~55~72
+176~Viktor - Innovator~ON~10~69~81
+177~Renekton - Brute~ON~6~66~72
+178~Nasus - Guardian of Knowledge~ON~13~56~69
+179~Rengar - Trophy Hunter~ON~8~65~73
+180~Kha'Zix - Evolving Hunter~ON~14~48~62
+181~Gangplank - Naval~ON~12~91~103
+182~Illaoi - Prophet of the Great Kraken~ON~10~70~81
+183~Diana - No Longer Human~ON~13~105~119
+184~Leona - Determined~ON~3~85~89
+185~Kayle - Justified~ON~19~113~132
+186~Morgana - Vindictive~ON~14~94~109
+187~Ambessa - Respected and Feared~ON~8~43~51
+188~Mel - Defiant Soul~ON~5~55~60
+189~Akali - Rogue Assassin~ON~62~316~381
+189*~Akali - Rogue Assassin~SIG~117~485~616
+190~Renekton - Butcher of the Sands~ON~4~38~43
+190*~Renekton - Butcher of the Sands~SIG~38~206~247
+191~Zed - Master of Shadows~ON~23~147~175
+191*~Zed - Master of Shadows~SIG~66~456~531
+192~Nasus - Curator of the Sands~ON~11~76~87
+192*~Nasus - Curator of the Sands~SIG~37~212~251
+193~Shen - Eye of Twilight~ON~7~50~57
+193*~Shen - Eye of Twilight~SIG~40~222~266
+194~Jayce - Defender of Tomorrow~ON~40~82~125
+194*~Jayce - Defender of Tomorrow~SIG~67~311~380
+195~Mel - Soul's Reflection~ON~15~111~126
+195*~Mel - Soul's Reflection~SIG~55~286~344
+196~Ambessa - Matriarch of War~ON~8~66~74
+196*~Ambessa - Matriarch of War~SIG~41~191~233
+197~Kennen - Heart of the Tempest~ON~16~133~149
+197*~Kennen - Heart of the Tempest~SIG~69~300~373
+SP1~Kai'Sa - Survivor~SP~58~657~729
+SP2~Sona - Harmonious~SP~34~364~401
+SP3~Ahri - Inquisitive~SP~95~1389~1493
+SP4~Sett - Brawler~SP~33~225~258
+SP5~Ezreal - Prodigy~SP~32~225~259
+SP6~Lux - Crownguard~SP~55~616~674
